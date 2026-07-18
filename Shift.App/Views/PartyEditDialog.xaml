@@ -1,0 +1,31 @@
+<ContentDialog
+    x:Class="Shift.App.Views.PartyEditDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Shift.Core.Models"
+    mc:Ignorable="d"
+    Title="Party Details"
+    PrimaryButtonText="Save"
+    CloseButtonText="Cancel"
+    DefaultButton="Primary">
+
+    <StackPanel Spacing="16" MinWidth="400">
+        <TextBox Header="Name" Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBox Header="Phone" Text="{x:Bind ViewModel.Phone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBox Header="Address" Text="{x:Bind ViewModel.Address, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="80" />
+        
+        <TextBlock Text="Roles" Margin="0,8,0,0" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <CheckBox Content="Farmer" IsChecked="{x:Bind IsFarmer, Mode=TwoWay}" />
+            <CheckBox Content="Supplier" IsChecked="{x:Bind IsSupplier, Mode=TwoWay}" />
+            <CheckBox Content="Customer" IsChecked="{x:Bind IsCustomer, Mode=TwoWay}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <CheckBox Content="Broker" IsChecked="{x:Bind IsBroker, Mode=TwoWay}" />
+            <CheckBox Content="Transporter" IsChecked="{x:Bind IsTransporter, Mode=TwoWay}" />
+            <CheckBox Content="Employee" IsChecked="{x:Bind IsEmployee, Mode=TwoWay}" />
+        </StackPanel>
+    </StackPanel>
+</ContentDialog>

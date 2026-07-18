@@ -1,0 +1,44 @@
+<ContentDialog
+    x:Class="Shift.App.Views.ItemEditDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Shift.Core.Models"
+    mc:Ignorable="d"
+    Title="Item Details"
+    PrimaryButtonText="Save"
+    CloseButtonText="Cancel"
+    DefaultButton="Primary">
+
+    <StackPanel Spacing="16" MinWidth="450">
+        <TextBox Header="Name" Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        
+        <ComboBox Header="Behavior" SelectedItem="{x:Bind ViewModel.Behavior, Mode=TwoWay}" HorizontalAlignment="Stretch">
+            <models:ItemBehavior>Stock</models:ItemBehavior>
+            <models:ItemBehavior>Service</models:ItemBehavior>
+            <models:ItemBehavior>Expense</models:ItemBehavior>
+        </ComboBox>
+        
+        <TextBox Header="Base Unit (e.g. Kg, Hour)" Text="{x:Bind ViewModel.BaseUnit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        
+        <TextBlock Text="Conversions" Margin="0,8,0,0" />
+        <ListView ItemsSource="{x:Bind ViewModel.Conversions, Mode=OneWay}" Height="140" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="4">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:UnitConversionModel">
+                    <Grid Padding="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox PlaceholderText="Target (e.g. Bag)" Text="{x:Bind TargetUnit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="=" VerticalAlignment="Center" Margin="12,0" Grid.Column="1" />
+                        <NumberBox PlaceholderText="Multiplier" Value="{x:Bind Multiplier, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Column="2" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <Button Content="Add Conversion" Click="AddConversion_Click" HorizontalAlignment="Right" />
+    </StackPanel>
+</ContentDialog>

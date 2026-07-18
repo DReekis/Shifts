@@ -1,0 +1,62 @@
+<Page
+    x:Class="Shift.App.Views.PartyDetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="24" Visibility="{x:Bind PartyVisibility, Mode=OneWay}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Button Content="← Back" Click="BackButton_Click" Style="{ThemeResource SubtleButtonStyle}" Margin="0,0,0,16" />
+
+        <!-- Header Card -->
+        <Grid Grid.Row="1" Padding="24" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="{x:Bind ViewModel.Party.Name, Mode=OneWay}" Style="{ThemeResource TitleTextBlockStyle}" />
+                <TextBlock Text="{x:Bind ViewModel.Party.RolesDisplay, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.Party.Phone, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,24,0" Spacing="4">
+                <TextBlock Text="Balance" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Text="—" Style="{ThemeResource TitleTextBlockStyle}" />
+            </StackPanel>
+            
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+                <Button Content="Edit" Click="EditButton_Click" />
+                <Button Content="Delete" Click="DeleteButton_Click" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Signature Timeline Empty State -->
+        <StackPanel Grid.Row="2" Spacing="16" Margin="32,0,0,0">
+            <TextBlock Text="Timeline" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                
+                <Rectangle Width="2" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="0,8,0,0" />
+                
+                <StackPanel Grid.Column="1" Spacing="8" Margin="16,8,0,0">
+                    <TextBlock Text="No events recorded yet." Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,71 @@
+<Window
+    x:Class="Shift.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Shift.Core.Models"
+    mc:Ignorable="d"
+    Title="Shift">
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Bar -->
+        <Grid Grid.Row="0" Padding="24,12,24,12" Background="{ThemeResource SystemControlBackgroundChromeMediumBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            
+            <!-- Business Switcher -->
+            <ComboBox Grid.Column="0" 
+                      ItemsSource="{x:Bind ViewModel.Businesses, Mode=OneWay}"
+                      SelectedItem="{x:Bind ViewModel.SelectedBusiness, Mode=TwoWay}"
+                      Width="250"
+                      DisplayMemberPath="Name" 
+                      PlaceholderText="Select a business..." />
+            
+            <!-- Search Box -->
+            <AutoSuggestBox Grid.Column="2" PlaceholderText="Search parties, items…" Width="300" IsEnabled="False" QueryIcon="Find" />
+        </Grid>
+
+        <!-- Main Content Area with Navigation Rail -->
+        <NavigationView Grid.Row="1" IsBackButtonVisible="Collapsed" PaneDisplayMode="Left" IsPaneOpen="True" SelectionChanged="NavView_SelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Home" Icon="Home" Tag="Home" />
+                <NavigationViewItem Content="Parties" Icon="ContactInfo" Tag="Parties" />
+                <NavigationViewItem Content="Items" Icon="Library" Tag="Items" />
+                <NavigationViewItem Content="Purchase" Icon="Shop" Tag="Purchase" />
+                <NavigationViewItem Content="Sales" Icon="Tag" Tag="Sales" />
+                <NavigationViewItem Content="Payment" Icon="Calculator" Tag="Payment" />
+                <NavigationViewItem Content="Reports" Icon="ReportDocument" Tag="Reports" />
+            </NavigationView.MenuItems>
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem Content="Settings" Icon="Setting" Tag="Settings" />
+            </NavigationView.FooterMenuItems>
+            
+            <!-- Content Area Placeholder -->
+            <Frame x:Name="ContentFrame" Padding="24" />
+        </NavigationView>
+
+        <!-- Status Bar -->
+        <Grid Grid.Row="2" Padding="24,8,24,8" Background="{ThemeResource SystemControlBackgroundChromeMediumBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="FY 2025-26 (Active)" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="16">
+                <TextBlock Text="Last saved: just now" VerticalAlignment="Center" />
+                <TextBlock Text="● Backed up" VerticalAlignment="Center" Foreground="#107C10" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,16 @@
+<ContentDialog
+    x:Class="Shift.App.Views.PrintPreviewDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Print Preview"
+    PrimaryButtonText="Print"
+    CloseButtonText="Cancel"
+    DefaultButton="Primary"
+    PrimaryButtonClick="ContentDialog_PrimaryButtonClick">
+    
+    <Grid Width="500" Height="600" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Margin="0,16,0,0">
+        <ScrollViewer>
+            <Image x:Name="PreviewImage" Stretch="Uniform" />
+        </ScrollViewer>
+    </Grid>
+</ContentDialog>

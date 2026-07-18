@@ -1,0 +1,45 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35027.167
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shift.Core", "Shift.Core\Shift.Core.csproj", "{47915F79-568C-4F7F-9721-BCDF03E6D03A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shift.Data", "Shift.Data\Shift.Data.csproj", "{B8D83A5D-ED32-4752-B4E4-E6E45E8C765C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shift.Printing", "Shift.Printing\Shift.Printing.csproj", "{CD1BDC0B-883F-417A-B470-AF8E8BE2C130}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shift.Tests", "Shift.Tests\Shift.Tests.csproj", "{9FA8EFCA-9D3E-4B07-A5E5-7A23C8C9A312}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shift.App", "Shift.App\Shift.App.csproj", "{A8D9A83F-E4A4-47FA-A0FE-E8C2B3C5DE67}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{47915F79-568C-4F7F-9721-BCDF03E6D03A}.Debug|x64.ActiveCfg = Debug|x64
+		{47915F79-568C-4F7F-9721-BCDF03E6D03A}.Debug|x64.Build.0 = Debug|x64
+		{47915F79-568C-4F7F-9721-BCDF03E6D03A}.Release|x64.ActiveCfg = Release|x64
+		{47915F79-568C-4F7F-9721-BCDF03E6D03A}.Release|x64.Build.0 = Release|x64
+		{B8D83A5D-ED32-4752-B4E4-E6E45E8C765C}.Debug|x64.ActiveCfg = Debug|x64
+		{B8D83A5D-ED32-4752-B4E4-E6E45E8C765C}.Debug|x64.Build.0 = Debug|x64
+		{B8D83A5D-ED32-4752-B4E4-E6E45E8C765C}.Release|x64.ActiveCfg = Release|x64
+		{B8D83A5D-ED32-4752-B4E4-E6E45E8C765C}.Release|x64.Build.0 = Release|x64
+		{CD1BDC0B-883F-417A-B470-AF8E8BE2C130}.Debug|x64.ActiveCfg = Debug|x64
+		{CD1BDC0B-883F-417A-B470-AF8E8BE2C130}.Debug|x64.Build.0 = Debug|x64
+		{CD1BDC0B-883F-417A-B470-AF8E8BE2C130}.Release|x64.ActiveCfg = Release|x64
+		{CD1BDC0B-883F-417A-B470-AF8E8BE2C130}.Release|x64.Build.0 = Release|x64
+		{9FA8EFCA-9D3E-4B07-A5E5-7A23C8C9A312}.Debug|x64.ActiveCfg = Debug|x64
+		{9FA8EFCA-9D3E-4B07-A5E5-7A23C8C9A312}.Debug|x64.Build.0 = Debug|x64
+		{9FA8EFCA-9D3E-4B07-A5E5-7A23C8C9A312}.Release|x64.ActiveCfg = Release|x64
+		{9FA8EFCA-9D3E-4B07-A5E5-7A23C8C9A312}.Release|x64.Build.0 = Release|x64
+		{A8D9A83F-E4A4-47FA-A0FE-E8C2B3C5DE67}.Debug|x64.ActiveCfg = Debug|x64
+		{A8D9A83F-E4A4-47FA-A0FE-E8C2B3C5DE67}.Debug|x64.Build.0 = Debug|x64
+		{A8D9A83F-E4A4-47FA-A0FE-E8C2B3C5DE67}.Release|x64.ActiveCfg = Release|x64
+		{A8D9A83F-E4A4-47FA-A0FE-E8C2B3C5DE67}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

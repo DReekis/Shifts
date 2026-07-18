@@ -1,0 +1,61 @@
+<Page
+    x:Name="Root"
+    x:Class="Shift.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Shift.Core.Models"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    Loaded="Page_Loaded">
+
+    <Grid Padding="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Settings" Style="{ThemeResource TitleTextBlockStyle}" Margin="0,0,0,24" />
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="32">
+                
+                <TextBlock Text="Document Numbering" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                
+                <ItemsControl ItemsSource="{x:Bind ViewModel.Series, Mode=OneWay}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:NumberSeriesModel">
+                            <Grid Margin="0,0,0,16" Padding="16" CornerRadius="8" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="{x:Bind DocumentType, Mode=OneWay}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                
+                                <TextBox Header="Prefix" Text="{x:Bind Prefix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Column="1" Margin="0,0,16,0" />
+                                
+                                <TextBox Header="Counter (Danger)" Text="{x:Bind CurrentNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" GotFocus="Counter_GotFocus" Tag="{x:Bind}" Grid.Column="2" Margin="0,0,16,0" IsReadOnly="True" />
+                                
+                                <TextBox Header="Suffix" Text="{x:Bind Suffix, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Column="3" Margin="0,0,16,0" />
+                                
+                                <Button Content="Save" Click="SaveButton_Click" Tag="{x:Bind}" Grid.Column="4" VerticalAlignment="Bottom" Style="{ThemeResource AccentButtonStyle}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="Data &amp; Backup" Style="{ThemeResource SubtitleTextBlockStyle}" Margin="0,32,0,16" />
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <Button Content="Create Backup" Click="BackupButton_Click" />
+                    <Button Content="Restore Backup" Click="RestoreButton_Click" Style="{ThemeResource AccentButtonStyle}" />
+                </StackPanel>
+                
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

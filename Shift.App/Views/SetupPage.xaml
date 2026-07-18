@@ -1,0 +1,35 @@
+<Page
+    x:Class="Shift.App.Views.SetupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="48">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="500" Spacing="24">
+            
+            <TextBlock Text="Welcome to Shift" Style="{ThemeResource HeaderTextBlockStyle}" HorizontalAlignment="Center"/>
+
+            <StackPanel Visibility="{x:Bind ViewModel.IsStep1Visible, Mode=OneWay}" Spacing="16">
+                <TextBlock Text="Let's set up your business." Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <TextBox Header="Business Name" Text="{x:Bind ViewModel.BusinessName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="e.g. Sharma Traders" />
+                <TextBox Header="GSTIN (Optional)" Text="{x:Bind ViewModel.Gstin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="29ABCDE1234F1Z5" />
+                <TextBox Header="Address (Optional)" Text="{x:Bind ViewModel.Address, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="80" />
+                <Button Content="Next" Command="{x:Bind ViewModel.NextStepCommand}" Style="{ThemeResource AccentButtonStyle}" HorizontalAlignment="Right" />
+            </StackPanel>
+
+            <StackPanel Visibility="{x:Bind ViewModel.IsStep2Visible, Mode=OneWay}" Spacing="16">
+                <TextBlock Text="When does your financial year start?" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <DatePicker Header="Financial Year Start Date" Date="{x:Bind ViewModel.FinancialYearStartDate, Mode=TwoWay}" />
+                
+                <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Right">
+                    <Button Content="Back" Command="{x:Bind ViewModel.PreviousStepCommand}" />
+                    <Button Content="Done" Command="{x:Bind ViewModel.FinishSetupCommand}" Style="{ThemeResource AccentButtonStyle}" />
+                </StackPanel>
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</Page>
