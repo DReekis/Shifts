@@ -47,19 +47,11 @@ public sealed partial class PartyEditDialog : ContentDialog
 
     private void AddRole(PartyRole role)
     {
-        if (!ViewModel.Roles.Contains(role))
-        {
-            ViewModel.Roles.Add(role);
-            ViewModel.OnPropertyChanged(nameof(ViewModel.RolesDisplay));
-        }
+        ViewModel.AddRole(role);
     }
 
     private void RemoveRole(PartyRole role)
     {
-        if (ViewModel.Roles.Contains(role))
-        {
-            ViewModel.Roles.Remove(role);
-            ViewModel.OnPropertyChanged(nameof(ViewModel.RolesDisplay));
-        }
+        ViewModel.RemoveRole(role);
     }
 }

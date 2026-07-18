@@ -20,6 +20,19 @@ public partial class ItemModel : ObservableObject
 
     [ObservableProperty]
     private ObservableCollection<UnitConversionModel> _conversions = new();
+    
+    [ObservableProperty]
+    private double _lowStockThreshold;
 
-    public string StockDisplay => Behavior == ItemBehavior.Stock ? "0" : "—";
+    [ObservableProperty]
+    private decimal _stockOnHand;
+    
+    [ObservableProperty]
+    private decimal _currentValuation;
+
+    public bool IsLowStock => Behavior == ItemBehavior.Stock && StockOnHand <= (decimal)LowStockThreshold;
+
+    public string StockDisplay => Behavior == ItemBehavior.Stock ? $"{StockOnHand} {BaseUnit}" : "—";
+    
+    public string ValuationDisplay => Behavior == ItemBehavior.Stock ? CurrentValuation.ToString("C") : "—";
 }

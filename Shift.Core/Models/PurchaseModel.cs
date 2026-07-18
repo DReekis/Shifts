@@ -25,7 +25,7 @@ public partial class PurchaseModel : ObservableObject
     [ObservableProperty]
     private DocumentStatus _status = DocumentStatus.Draft;
 
-    public ObservableCollection<PurchaseLineModel> Lines { get; } = new();
+    public ObservableCollection<TransactionLineModel> Lines { get; } = new();
 
     public decimal TotalAmount => Lines.Sum(l => l.Amount);
 
@@ -33,4 +33,7 @@ public partial class PurchaseModel : ObservableObject
     {
         Lines.CollectionChanged += (s, e) => OnPropertyChanged(nameof(TotalAmount));
     }
+
+    public string DateDisplay => Date.ToString("dd MMM yyyy");
+    public string StatusDisplay => Status.ToString();
 }

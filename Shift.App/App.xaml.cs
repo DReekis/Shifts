@@ -19,6 +19,13 @@ public partial class App : Application
     {
         this.InitializeComponent();
 
+        this.UnhandledException += (s, e) =>
+        {
+            var desktop = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+            System.IO.File.WriteAllText(System.IO.Path.Combine(desktop, "ShiftCrashLog.txt"), e.Exception.ToString());
+            e.Handled = true;
+        };
+
         Host = Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder()
             .ConfigureServices((context, services) =>
             {
@@ -32,11 +39,23 @@ public partial class App : Application
                 services.AddSingleton<INumberSeriesService, NumberSeriesService>();
                 services.AddSingleton<IPartyService, PartyService>();
                 services.AddSingleton<IItemService, ItemService>();
-                services.AddSingleton<IPurchaseService, PurchaseService>();
+                services.AddSingleton<IPurchaseService, Shift.Data.Services.PurchaseService>();
+                services.AddSingleton<ISaleService, Shift.Data.Services.SaleService>();
+                services.AddSingleton<IPaymentService, Shift.Data.Services.PaymentService>();
+                services.AddSingleton<IExpenseService, Shift.Data.Services.ExpenseService>();
+                services.AddSingleton<IReportService, Shift.Data.Services.ReportService>();
+                services.AddSingleton<IPrintService, Shift.Printing.PrintService>();
                 services.AddSingleton<IBackupService, BackupService>();
 
                 // Register ViewModels
                 services.AddTransient<SetupViewModel>();
+                services.AddTransient<PurchaseEntryViewModel>();
+                services.AddTransient<SalesViewModel>();
+                services.AddTransient<SaleEntryViewModel>();
+                services.AddTransient<PaymentEntryViewModel>();
+                services.AddTransient<ExpensesViewModel>();
+                services.AddTransient<ExpenseEntryViewModel>();
+                services.AddTransient<ReportsViewModel>();
                 services.AddSingleton<ShellViewModel>();
                 services.AddTransient<SettingsViewModel>();
                 services.AddTransient<PartiesViewModel>();
@@ -44,7 +63,6 @@ public partial class App : Application
                 services.AddTransient<ItemsViewModel>();
                 services.AddTransient<ItemDetailViewModel>();
                 services.AddTransient<PurchasesViewModel>();
-                services.AddTransient<PurchaseEntryViewModel>();
 
                 // Register Views
                 services.AddTransient<MainWindow>();
@@ -57,7 +75,7 @@ public partial class App : Application
         using (var scope = Host.Services.CreateScope())
         {
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            dbContext.Database.Migrate();
+            dbContext.Database.EnsureCreated();
 
             // Harden Database
             Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRaw(dbContext.Database, "PRAGMA journal_mode=WAL;");

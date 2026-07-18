@@ -44,7 +44,8 @@
                 <NavigationViewItem Content="Purchase" Icon="Shop" Tag="Purchase" />
                 <NavigationViewItem Content="Sales" Icon="Tag" Tag="Sales" />
                 <NavigationViewItem Content="Payment" Icon="Calculator" Tag="Payment" />
-                <NavigationViewItem Content="Reports" Icon="ReportDocument" Tag="Reports" />
+                <NavigationViewItem Content="Expenses" Icon="Calculator" Tag="Expenses" />
+                <NavigationViewItem Content="Reports" Icon="Document" Tag="Reports" />
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
                 <NavigationViewItem Content="Settings" Icon="Setting" Tag="Settings" />

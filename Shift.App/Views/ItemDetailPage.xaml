@@ -22,9 +22,11 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
             <StackPanel Spacing="4">
+                <InfoBar IsOpen="{x:Bind ViewModel.Item.IsLowStock, Mode=OneWay}" Severity="Warning" Title="Low Stock Alert" Message="This item has fallen below the minimum stock threshold." IsClosable="False" Margin="0,0,0,16" />
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <TextBlock Text="{x:Bind ViewModel.Item.Name, Mode=OneWay}" Style="{ThemeResource TitleTextBlockStyle}" />
                     <Border Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Padding="6,2" CornerRadius="4" VerticalAlignment="Center">
@@ -39,7 +41,12 @@
                 <TextBlock Text="{x:Bind ViewModel.Item.StockDisplay, Mode=OneWay}" Style="{ThemeResource TitleTextBlockStyle}" />
             </StackPanel>
             
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+            <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,24,0" Spacing="4">
+                <TextBlock Text="Valuation" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.Item.ValuationDisplay, Mode=OneWay}" Style="{ThemeResource TitleTextBlockStyle}" />
+            </StackPanel>
+            
+            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
                 <Button Content="Edit" Click="EditButton_Click" />
                 <Button Content="Delete" Click="DeleteButton_Click" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
             </StackPanel>

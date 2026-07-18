@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Shift.Core.Models;
 
-public partial class PurchaseLineModel : ObservableObject
+public partial class TransactionLineModel : ObservableObject
 {
     public Guid Id { get; set; } = Guid.NewGuid();
 

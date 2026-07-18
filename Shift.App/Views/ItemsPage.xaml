@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:Shift.Core.Models"
+    xmlns:views="using:Shift.App.Views"
     mc:Ignorable="d"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
     Loaded="Page_Loaded">
@@ -46,7 +47,10 @@
                         <TextBlock Text="{x:Bind BaseUnit}" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         
                         <Border Grid.Column="3" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Padding="8,4" CornerRadius="4">
-                            <TextBlock Text="{x:Bind StockDisplay}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" FontWeight="SemiBold" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE7BA;" FontSize="14" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="{x:Bind views:ItemsPage.GetLowStockVisibility(IsLowStock), Mode=OneWay}" />
+                                <TextBlock Text="{x:Bind StockDisplay}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </StackPanel>
                         </Border>
                     </Grid>
                 </DataTemplate>

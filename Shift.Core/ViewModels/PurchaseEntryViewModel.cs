@@ -40,7 +40,7 @@ public partial class PurchaseEntryViewModel : ObservableObject
         _itemService = itemService;
         
         _purchase = new PurchaseModel { BusinessId = _businessContext.ActiveBusinessId ?? Guid.Empty };
-        _purchase.Lines.Add(new PurchaseLineModel());
+        _purchase.Lines.Add(new TransactionLineModel());
     }
 
     public async Task InitializeAsync(Guid? existingPurchaseId = null)
@@ -86,9 +86,9 @@ public partial class PurchaseEntryViewModel : ObservableObject
 
     private void Line_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(PurchaseLineModel.ItemId))
+        if (e.PropertyName == nameof(TransactionLineModel.ItemId))
         {
-            var line = sender as PurchaseLineModel;
+            var line = sender as TransactionLineModel;
             if (line != null && line.ItemId != Guid.Empty)
             {
                 var item = AvailableItems.FirstOrDefault(i => i.Id == line.ItemId);
@@ -106,7 +106,7 @@ public partial class PurchaseEntryViewModel : ObservableObject
     {
         if (Purchase.Lines.Count == 0 || Purchase.Lines.Last().ItemId != Guid.Empty)
         {
-            var newLine = new PurchaseLineModel();
+            var newLine = new TransactionLineModel();
             newLine.PropertyChanged += Line_PropertyChanged;
             Purchase.Lines.Add(newLine);
         }

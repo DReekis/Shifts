@@ -13,4 +13,9 @@ public sealed partial class SetupPage : Page
         ViewModel = ((App)Microsoft.UI.Xaml.Application.Current).Host.Services.GetRequiredService<SetupViewModel>();
         this.InitializeComponent();
     }
+
+    public Microsoft.UI.Xaml.Visibility BoolToVisibility(bool visible)
+    {
+        return visible ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;
+    }
 }

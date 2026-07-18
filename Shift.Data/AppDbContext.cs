@@ -15,8 +15,16 @@ public class AppDbContext : DbContext
     public DbSet<Item> Items => Set<Item>();
     public DbSet<Purchase> Purchases => Set<Purchase>();
     public DbSet<PurchaseLine> PurchaseLines => Set<PurchaseLine>();
+    public DbSet<Sale> Sales => Set<Sale>();
+    public DbSet<SaleLine> SaleLines => Set<SaleLine>();
     public DbSet<InventoryTransaction> InventoryTransactions => Set<InventoryTransaction>();
     public DbSet<PartyLedger> PartyLedgers => Set<PartyLedger>();
+    public DbSet<MoneyAccount> MoneyAccounts => Set<MoneyAccount>();
+    public DbSet<MoneyLedger> MoneyLedgers => Set<MoneyLedger>();
+    public DbSet<Payment> Payments => Set<Payment>();
+    public DbSet<PaymentAllocation> PaymentAllocations => Set<PaymentAllocation>();
+    public DbSet<ExpenseCategory> ExpenseCategories => Set<ExpenseCategory>();
+    public DbSet<Expense> Expenses => Set<Expense>();
 
     public AppDbContext()
     {
@@ -52,6 +60,12 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<NumberSeries>()
             .HasIndex(e => new { e.BusinessId, e.DocumentType })
             .IsUnique();
+
+        modelBuilder.Entity<Item>()
+            .OwnsMany(i => i.Conversions, builder =>
+            {
+                builder.ToJson();
+            });
 
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {

@@ -24,6 +24,11 @@ public sealed partial class ItemsPage : Page
         this.InitializeComponent();
     }
 
+    public static Microsoft.UI.Xaml.Visibility GetLowStockVisibility(bool isLowStock)
+    {
+        return isLowStock ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;
+    }
+
     private async void Page_Loaded(object sender, RoutedEventArgs e)
     {
         await ViewModel.LoadAsync();

@@ -23,15 +23,6 @@ public sealed partial class PrintPreviewDialog : ContentDialog
     private readonly List<UIElement> _printPages = new();
     private bool _isPrintManagerRegistered = false;
 
-    [ComImport]
-    [Guid("c5435a42-8d43-4e7b-a68a-bab311157cb7")]
-    [InterfaceType(ComInterfaceType.InterfaceIsIInspectable)]
-    public interface IPrintManagerInterop
-    {
-        IntPtr GetForWindow([In] IntPtr appWindow, [In] ref Guid riid);
-        void ShowPrintUIForWindowAsync([In] IntPtr appWindow, [In] ref Guid riid, [Out] out IntPtr asyncOperation);
-    }
-
     public PrintPreviewDialog(byte[] pdfBytes, IntPtr hwnd)
     {
         _pdfBytes = pdfBytes;
@@ -78,11 +69,6 @@ public sealed partial class PrintPreviewDialog : ContentDialog
         
         if (!_isPrintManagerRegistered)
         {
-            // WinUI 3 PrintManager Interop
-            var iid = new Guid("a5ce02df-cf8f-4aa9-9b08-cd904b52e4ce"); // IPrintManager
-            var interop = (IPrintManagerInterop)Windows.Foundation.Metadata.ApiInformation.GetApiContractName("Windows.Foundation.UniversalApiContract");
-            // Wait, this ComImport pattern fails if we can't instantiate it. 
-            // In C# 10 / WinUI 3, we can just use WinRT.Interop.PrintManagerInterop directly!
             _printManager = PrintManagerInterop.GetForWindow(_hwnd);
             _printManager.PrintTaskRequested += PrintManager_PrintTaskRequested;
             _isPrintManagerRegistered = true;

@@ -22,4 +22,24 @@ public partial class PartyModel : ObservableObject
     private List<PartyRole> _roles = new();
 
     public string RolesDisplay => string.Join(", ", Roles);
+
+    public void AddRole(PartyRole role)
+    {
+        if (!Roles.Contains(role))
+        {
+            Roles.Add(role);
+            OnPropertyChanged(nameof(Roles));
+            OnPropertyChanged(nameof(RolesDisplay));
+        }
+    }
+
+    public void RemoveRole(PartyRole role)
+    {
+        if (Roles.Contains(role))
+        {
+            Roles.Remove(role);
+            OnPropertyChanged(nameof(Roles));
+            OnPropertyChanged(nameof(RolesDisplay));
+        }
+    }
 }

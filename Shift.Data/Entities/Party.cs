@@ -10,6 +10,7 @@ public class Party : BaseEntity
     public string Name { get; set; } = string.Empty;
     public string? Phone { get; set; }
     public string? Address { get; set; }
+    public string Gstin { get; set; } = string.Empty;
     
     public List<PartyRole> Roles { get; set; } = new();
 }

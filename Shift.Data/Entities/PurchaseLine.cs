@@ -10,6 +10,9 @@ public class PurchaseLine : BaseEntity
     public string UnitName { get; set; } = string.Empty;
     public decimal Rate { get; set; }
     public decimal Amount { get; set; }
+    public decimal CgstAmount { get; set; }
+    public decimal SgstAmount { get; set; }
+    public decimal IgstAmount { get; set; }
     
     public Purchase? Purchase { get; set; }
 }

@@ -22,7 +22,7 @@ public class NumberSeriesConcurrencyTests : IDisposable
         _masterConnection.Open();
 
         _options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlite(_masterConnection)
+            .UseSqlite("DataSource=file:concurrencytest?mode=memory&cache=shared")
             .Options;
 
         using var context = new AppDbContext(_options);

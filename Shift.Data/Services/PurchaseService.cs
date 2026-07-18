@@ -58,13 +58,13 @@ public class PurchaseService : IPurchaseService
         
         foreach (var l in entity.Lines)
         {
-            model.Lines.Add(new PurchaseLineModel
+            model.Lines.Add(new TransactionLineModel
             {
                 Id = l.Id,
                 ItemId = l.ItemId,
-                Quantity = l.Quantity,
+                Quantity = (double)l.Quantity,
                 UnitName = l.UnitName,
-                Rate = l.Rate
+                Rate = (double)l.Rate
             });
         }
         
@@ -110,9 +110,9 @@ public class PurchaseService : IPurchaseService
                 Id = l.Id,
                 PurchaseId = entity.Id,
                 ItemId = l.ItemId,
-                Quantity = l.Quantity,
+                Quantity = (decimal)l.Quantity,
                 UnitName = l.UnitName,
-                Rate = l.Rate,
+                Rate = (decimal)l.Rate,
                 Amount = l.Amount
             });
         }
@@ -163,7 +163,8 @@ public class PurchaseService : IPurchaseService
                         ItemId = line.ItemId,
                         DocumentId = entity.Id,
                         Date = entity.Date,
-                        Quantity = baseQuantity
+                        Quantity = baseQuantity,
+                        Value = line.Amount
                     });
                 }
             }

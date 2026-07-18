@@ -22,6 +22,8 @@
         
         <TextBox Header="Base Unit (e.g. Kg, Hour)" Text="{x:Bind ViewModel.BaseUnit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
         
+        <NumberBox Header="Low Stock Alert Threshold" Value="{x:Bind ViewModel.LowStockThreshold, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        
         <TextBlock Text="Conversions" Margin="0,8,0,0" />
         <ListView ItemsSource="{x:Bind ViewModel.Conversions, Mode=OneWay}" Height="140" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="4">
             <ListView.ItemTemplate>

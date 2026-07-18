@@ -12,6 +12,6 @@ public class Purchase : BaseEntity
     public string? Number { get; set; }
     public DocumentStatus Status { get; set; }
     public decimal TotalAmount { get; set; }
-    
     public List<PurchaseLine> Lines { get; set; } = new();
+    public Party? Party { get; set; }
 }

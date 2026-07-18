@@ -25,13 +25,39 @@ public class ItemService : IItemService
             .OrderBy(i => i.Name)
             .ToListAsync();
             
-        return entities.Select(MapToModel).ToList();
+        var itemIds = entities.Select(e => e.Id).ToList();
+        
+        var stats = await _context.InventoryTransactions
+            .Where(t => t.BusinessId == businessId && itemIds.Contains(t.ItemId))
+            .GroupBy(t => t.ItemId)
+            .Select(g => new { 
+                ItemId = g.Key, 
+                Stock = g.Sum(x => x.Quantity), 
+                Value = g.Sum(x => x.Value) 
+            })
+            .ToDictionaryAsync(x => x.ItemId);
+            
+        return entities.Select(e => MapToModel(e, 
+            stats.TryGetValue(e.Id, out var s) ? s.Stock : 0,
+            stats.TryGetValue(e.Id, out var v) ? v.Value : 0
+        )).ToList();
     }
 
     public async Task<ItemModel?> GetItemByIdAsync(Guid id)
     {
         var entity = await _context.Items.FindAsync(id);
-        return entity == null ? null : MapToModel(entity);
+        if (entity == null) return null;
+        
+        var stats = await _context.InventoryTransactions
+            .Where(t => t.ItemId == id)
+            .GroupBy(t => t.ItemId)
+            .Select(g => new { 
+                Stock = g.Sum(x => x.Quantity), 
+                Value = g.Sum(x => x.Value) 
+            })
+            .FirstOrDefaultAsync();
+            
+        return MapToModel(entity, stats?.Stock ?? 0, stats?.Value ?? 0);
     }
 
     public async Task<ItemModel> CreateItemAsync(ItemModel model)
@@ -42,6 +68,7 @@ public class ItemService : IItemService
             Name = model.Name,
             Behavior = model.Behavior,
             BaseUnit = model.BaseUnit,
+            LowStockThreshold = (decimal)model.LowStockThreshold,
             Conversions = model.Conversions.Select(c => new Data.Entities.UnitConversion
             {
                 TargetUnit = c.TargetUnit,
@@ -63,6 +90,7 @@ public class ItemService : IItemService
             entity.Name = model.Name;
             entity.Behavior = model.Behavior;
             entity.BaseUnit = model.BaseUnit;
+            entity.LowStockThreshold = (decimal)model.LowStockThreshold;
             entity.Conversions = model.Conversions.Select(c => new Data.Entities.UnitConversion
             {
                 TargetUnit = c.TargetUnit,
@@ -83,7 +111,7 @@ public class ItemService : IItemService
         }
     }
 
-    private static ItemModel MapToModel(Item i)
+    private static ItemModel MapToModel(Item i, decimal stockOnHand = 0, decimal currentValuation = 0)
     {
         var model = new ItemModel
         {
@@ -91,7 +119,10 @@ public class ItemService : IItemService
             BusinessId = i.BusinessId,
             Name = i.Name,
             Behavior = i.Behavior,
-            BaseUnit = i.BaseUnit
+            BaseUnit = i.BaseUnit,
+            LowStockThreshold = (double)i.LowStockThreshold,
+            StockOnHand = stockOnHand,
+            CurrentValuation = currentValuation
         };
         
         foreach (var c in i.Conversions)

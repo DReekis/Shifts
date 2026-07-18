@@ -19,7 +19,12 @@ public partial class SetupViewModel : ObservableObject
     }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsStep1Visible))]
+    [NotifyPropertyChangedFor(nameof(IsStep2Visible))]
     private int _currentStep = 1;
+
+    public bool IsStep1Visible => CurrentStep == 1;
+    public bool IsStep2Visible => CurrentStep == 2;
 
     [ObservableProperty]
     private string _businessName = string.Empty;

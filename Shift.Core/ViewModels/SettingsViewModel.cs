@@ -12,14 +12,22 @@ public partial class SettingsViewModel : ObservableObject
 {
     private readonly INumberSeriesService _numberSeriesService;
     private readonly IBusinessContext _businessContext;
+    private readonly IExpenseService _expenseService;
 
     [ObservableProperty]
     private ObservableCollection<NumberSeriesModel> _series = new();
+    
+    [ObservableProperty]
+    private ObservableCollection<ExpenseCategoryModel> _expenseCategories = new();
 
-    public SettingsViewModel(INumberSeriesService numberSeriesService, IBusinessContext businessContext)
+    [ObservableProperty]
+    private string _newCategoryName = string.Empty;
+
+    public SettingsViewModel(INumberSeriesService numberSeriesService, IBusinessContext businessContext, IExpenseService expenseService)
     {
         _numberSeriesService = numberSeriesService;
         _businessContext = businessContext;
+        _expenseService = expenseService;
         _businessContext.ActiveBusinessChanged += OnBusinessChanged;
     }
 
@@ -39,6 +47,13 @@ public partial class SettingsViewModel : ObservableObject
             {
                 Series.Add(item);
             }
+            
+            var categories = await _expenseService.GetCategoriesAsync(businessId.Value);
+            ExpenseCategories.Clear();
+            foreach(var cat in categories)
+            {
+                ExpenseCategories.Add(cat);
+            }
         }
     }
 
@@ -48,6 +63,28 @@ public partial class SettingsViewModel : ObservableObject
         if (model != null)
         {
             await _numberSeriesService.UpdateSeriesAsync(model);
+        }
+    }
+
+    [RelayCommand]
+    private async Task AddCategoryAsync()
+    {
+        var businessId = _businessContext.ActiveBusinessId;
+        if (businessId.HasValue && !string.IsNullOrWhiteSpace(NewCategoryName))
+        {
+            var category = await _expenseService.SaveCategoryAsync(businessId.Value, NewCategoryName);
+            ExpenseCategories.Add(category);
+            NewCategoryName = string.Empty;
+        }
+    }
+
+    [RelayCommand]
+    private async Task DeleteCategoryAsync(ExpenseCategoryModel model)
+    {
+        if (model != null)
+        {
+            await _expenseService.DeleteCategoryAsync(model.Id);
+            ExpenseCategories.Remove(model);
         }
     }
 }

@@ -70,6 +70,22 @@ public sealed partial class MainWindow : Window
             {
                 ContentFrame.Navigate(typeof(PurchasesPage));
             }
+            else if (tag == "Sales")
+            {
+                ContentFrame.Navigate(typeof(SalesPage));
+            }
+            else if (tag == "Payment")
+            {
+                ContentFrame.Navigate(typeof(PaymentEntryPage));
+            }
+            else if (tag == "Expenses")
+            {
+                ContentFrame.Navigate(typeof(ExpensesPage));
+            }
+            else if (tag == "Reports")
+            {
+                ContentFrame.Navigate(typeof(ReportsPage));
+            }
         }
     }
 }

@@ -56,7 +56,7 @@ public class BackupTests : IDisposable
             var business = new Business { Id = businessId, Name = "Test Business" };
             context.Businesses.Add(business);
             
-            var party = new Party { Id = Guid.NewGuid(), BusinessId = businessId, Name = "Test Party", RolesJson = "[]" };
+            var party = new Party { Id = Guid.NewGuid(), BusinessId = businessId, Name = "Test Party" };
             context.Parties.Add(party);
             
             await context.SaveChangesAsync();

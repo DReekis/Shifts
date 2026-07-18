@@ -12,7 +12,7 @@
             
             <TextBlock Text="Welcome to Shift" Style="{ThemeResource HeaderTextBlockStyle}" HorizontalAlignment="Center"/>
 
-            <StackPanel Visibility="{x:Bind ViewModel.IsStep1Visible, Mode=OneWay}" Spacing="16">
+            <StackPanel Visibility="{x:Bind BoolToVisibility(ViewModel.IsStep1Visible), Mode=OneWay}" Spacing="16">
                 <TextBlock Text="Let's set up your business." Style="{ThemeResource SubtitleTextBlockStyle}" />
                 <TextBox Header="Business Name" Text="{x:Bind ViewModel.BusinessName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="e.g. Sharma Traders" />
                 <TextBox Header="GSTIN (Optional)" Text="{x:Bind ViewModel.Gstin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="29ABCDE1234F1Z5" />
@@ -20,7 +20,7 @@
                 <Button Content="Next" Command="{x:Bind ViewModel.NextStepCommand}" Style="{ThemeResource AccentButtonStyle}" HorizontalAlignment="Right" />
             </StackPanel>
 
-            <StackPanel Visibility="{x:Bind ViewModel.IsStep2Visible, Mode=OneWay}" Spacing="16">
+            <StackPanel Visibility="{x:Bind BoolToVisibility(ViewModel.IsStep2Visible), Mode=OneWay}" Spacing="16">
                 <TextBlock Text="When does your financial year start?" Style="{ThemeResource SubtitleTextBlockStyle}" />
                 <DatePicker Header="Financial Year Start Date" Date="{x:Bind ViewModel.FinancialYearStartDate, Mode=TwoWay}" />
                 

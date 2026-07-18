@@ -41,10 +41,10 @@
                             <TextBlock Text="{x:Bind PartyName}" VerticalAlignment="Center" />
                         </StackPanel>
                         
-                        <TextBlock Text="{x:Bind Date.ToString('dd MMM yyyy')}" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind DateDisplay}" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         
                         <Border Grid.Column="2" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Padding="6,2" CornerRadius="4" VerticalAlignment="Center" HorizontalAlignment="Left">
-                            <TextBlock Text="{x:Bind Status}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Text="{x:Bind StatusDisplay}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </Border>
                     </Grid>
                 </DataTemplate>

@@ -19,4 +19,6 @@ public partial class NumberSeriesModel : ObservableObject
     private int _currentNumber;
     
     public Guid? FinancialYearId { get; set; }
+
+    public string DocumentTypeDisplay => DocumentType.ToString();
 }

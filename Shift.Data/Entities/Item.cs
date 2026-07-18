@@ -10,6 +10,9 @@ public class Item : BaseEntity
     public string Name { get; set; } = string.Empty;
     public ItemBehavior Behavior { get; set; }
     public string BaseUnit { get; set; } = string.Empty;
+    public decimal LowStockThreshold { get; set; }
+    public string HSN { get; set; } = string.Empty;
+    public decimal GstRate { get; set; }
     
     // JSON mapping in EF Core 8 SQLite
     public List<UnitConversion> Conversions { get; set; } = new();

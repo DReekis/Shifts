@@ -9,13 +9,28 @@ namespace Shift.Printing;
 
 public class ReceiptDocument : IDocument
 {
-    private readonly PurchaseModel _purchase;
+    private readonly string _title;
+    private readonly string _number;
+    private readonly DateTimeOffset _date;
+    private readonly decimal _totalAmount;
+    private readonly System.Collections.Generic.IEnumerable<TransactionLineModel> _lines;
     private readonly BusinessModel _business;
     private readonly PartyModel _party;
 
-    public ReceiptDocument(PurchaseModel purchase, BusinessModel business, PartyModel party)
+    public ReceiptDocument(
+        string title,
+        string number,
+        DateTimeOffset date,
+        decimal totalAmount,
+        System.Collections.Generic.IEnumerable<TransactionLineModel> lines,
+        BusinessModel business, 
+        PartyModel party)
     {
-        _purchase = purchase;
+        _title = title;
+        _number = number;
+        _date = date;
+        _totalAmount = totalAmount;
+        _lines = lines;
         _business = business;
         _party = party;
     }
@@ -54,8 +69,8 @@ public class ReceiptDocument : IDocument
 
             row.RelativeItem().AlignRight().Column(column =>
             {
-                column.Item().Text($"Receipt #{_purchase.Number}").FontSize(14).SemiBold();
-                column.Item().Text($"Date: {_purchase.Date:dd MMM yyyy}");
+                column.Item().Text($"{_title} #{_number}").FontSize(14).SemiBold();
+                column.Item().Text($"Date: {_date:dd MMM yyyy}");
             });
         });
     }
@@ -99,7 +114,7 @@ public class ReceiptDocument : IDocument
                     header.Cell().ColumnSpan(5).PaddingVertical(5).LineHorizontal(1).LineColor(Colors.Grey.Lighten2);
                 });
 
-                foreach (var line in _purchase.Lines)
+                foreach (var line in _lines)
                 {
                     table.Cell().Text(line.ItemName);
                     table.Cell().AlignRight().Text(line.Quantity.ToString("0.##"));
@@ -111,7 +126,7 @@ public class ReceiptDocument : IDocument
                 table.Cell().ColumnSpan(5).PaddingVertical(5).LineHorizontal(1).LineColor(Colors.Grey.Lighten2);
 
                 table.Cell().ColumnSpan(4).AlignRight().PaddingRight(10).Text("Grand Total:").SemiBold();
-                table.Cell().AlignRight().Text(_purchase.TotalAmount.ToString("0.00")).SemiBold();
+                table.Cell().AlignRight().Text(_totalAmount.ToString("0.00")).SemiBold();
             });
         });
     }
